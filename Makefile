@@ -1,15 +1,28 @@
 CXX = g++
-CXXFLAGS = -Wall -std=c++17
+CXXFLAGS = -Wall -std=c++11 -D_UNICODE
 TARGET = cipher_app
+TEST_TARGET = cipher_test
 SRCS = main.cpp modAlphaCipher.cpp
+TEST_SRCS = test.cpp modAlphaCipher.cpp
 
-$(TARGET): $(SRCS)
+# Основная программа
+$(TARGET): $(SRCS) wide_utils.h
 	$(CXX) $(CXXFLAGS) -o $(TARGET) $(SRCS)
 
-clean:
-	rm -f $(TARGET)
+# Тесты
+$(TEST_TARGET): $(TEST_SRCS) wide_utils.h
+	$(CXX) $(CXXFLAGS) -o $(TEST_TARGET) $(TEST_SRCS) -lUnitTest++
 
+# Запуск программы
 run: $(TARGET)
 	./$(TARGET)
 
-.PHONY: clean run
+# Запуск тестов
+test: $(TEST_TARGET)
+	./$(TEST_TARGET)
+
+# Очистка
+clean:
+	rm -f $(TARGET) $(TEST_TARGET)
+
+.PHONY: clean run test
